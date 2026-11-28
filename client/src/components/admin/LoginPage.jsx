@@ -50,7 +50,7 @@ const Login = () => {
         }
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Login failed. Please try again.");
     }
   };
 

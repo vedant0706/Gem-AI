@@ -23,7 +23,7 @@ const BlogTableItem = ({ blog, fetchBlogs, index }) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to delete blog");
     }
   };
 
@@ -41,7 +41,7 @@ const BlogTableItem = ({ blog, fetchBlogs, index }) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error("Only admins can publish or unpublish blogs");
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Only admins can publish or unpublish blogs");
     }
   };
 

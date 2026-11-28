@@ -25,7 +25,7 @@ const Blog = () => {
       const { data } = await axios.get(`/api/blog/${id}`);
       data.success ? setData(data.blog) : toast.error(data.message);
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to load blog");
     }
   };
 
@@ -38,7 +38,7 @@ const Blog = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to load comments");
     }
   };
 
@@ -58,7 +58,7 @@ const Blog = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to add comment");
     }
   };
 

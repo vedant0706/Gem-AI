@@ -33,7 +33,7 @@ const AddBlog = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to generate content. Please try again.");
     } finally {
       setLoading(false);
     }

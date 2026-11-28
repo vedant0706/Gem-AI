@@ -21,7 +21,7 @@ const CommentTableItem = ({ comment, fetchComments }) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to approve comment");
     }
   };
 
@@ -44,7 +44,7 @@ const CommentTableItem = ({ comment, fetchComments }) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Failed to delete comment");
     }
   };
 

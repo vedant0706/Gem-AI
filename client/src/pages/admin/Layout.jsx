@@ -22,7 +22,7 @@ const Layout = () => {
         navigate("/login");
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.friendlyMessage || error.response?.data?.message || "Logout failed. Please try again.");
     }
   };
 

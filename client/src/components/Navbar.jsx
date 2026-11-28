@@ -26,7 +26,7 @@ const Navbar = () => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Failed to send verification email. Please try again.");
     }
   };
 
@@ -42,7 +42,7 @@ const Navbar = () => {
         navigate("/login");
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Logout failed. Please try again.");
     }
   };
 

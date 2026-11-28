@@ -51,7 +51,7 @@ const ResetPassword = () => {
       data.success ? toast.success(data.message) : toast.error(toast.message);
       data.success && setIsEmailSent(true);
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Failed to send reset email. Please try again.");
     }
   };
 
@@ -72,7 +72,7 @@ const ResetPassword = () => {
       data.success ? toast.success(data.message) : toast.error(data.message);
       data.success && navigate("/login");
     } catch (error) {
-      toast.error(error.message);
+      toast.error(error.response?.data?.message || "Failed to reset password. Please try again.");
     }
   };
 
