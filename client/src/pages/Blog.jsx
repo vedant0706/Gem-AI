@@ -92,7 +92,7 @@ const Blog = () => {
       </div>
 
       <div className="max-5 max-w-5xl md:mx-auto my-10 mt-6">
-        <img src={data.image} className="rounded-3xl mb-5" />
+        <img src={data.image} className="w-full aspect-video object-cover rounded-3xl mb-5" />
 
         <div
           className="rich-text max-w-3xl mx-auto"

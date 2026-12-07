@@ -10,7 +10,7 @@ const BlogCard = ({ blogs }) => {
       onClick={() => navigate(`/blog/${_id}`)}
       className="w-full rounded-lg overflow-hidden shadow-lg shadow-[#540863] hover:scale-102 duration-300 cursor-pointer"
     >
-      <img src={image} alt="" className="aspect-video" />
+      <img src={image} alt="" className="w-full aspect-video object-cover" />
       <span className="ml-5 mt-4 px-3 py-1 inline-block bg-[#540863]/20 rounded-full text-black text-sm shadow shadow-[#540863] ">
         {category}
       </span>

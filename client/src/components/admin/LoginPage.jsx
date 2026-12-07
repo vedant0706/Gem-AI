@@ -30,7 +30,8 @@ const Login = () => {
 
         if (data.success) {
           setIsLoggedin(true);
-          getUserData();
+          await getUserData();
+          toast.success("Account created and logged in!");
           navigate("/");
         } else {
           toast.error(data.message);
@@ -43,7 +44,8 @@ const Login = () => {
 
         if (data.success) {
           setIsLoggedin(true);
-          getUserData();
+          await getUserData();
+          toast.success("Login successful!");
           navigate("/");
         } else {
           toast.error(data.message);

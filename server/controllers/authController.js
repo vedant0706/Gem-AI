@@ -52,15 +52,19 @@ export const register = async (req, res) => {
 
     res.cookie("token", token, cookieOptions);
 
-    // Sending welcome email
-    const mailOptions = {
-      from: process.env.SENDER_EMAIL,
-      to: email,
-      subject: "Welcome to Gem AI",
-      text: `Welcome to Gem AI website, Your account has been created with email: ${email}`,
-    };
+    // Sending welcome email (non-blocking for registration success)
+    try {
+      const mailOptions = {
+        from: process.env.SENDER_EMAIL,
+        to: email,
+        subject: "Welcome to Gem AI",
+        text: `Welcome to Gem AI website, Your account has been created with email: ${email}`,
+      };
 
-    await transporter.sendMail(mailOptions);
+      await transporter.sendMail(mailOptions);
+    } catch (emailError) {
+      console.error("Failed to send welcome email:", emailError.message);
+    }
 
     return res.status(201).json({
       success: true,
